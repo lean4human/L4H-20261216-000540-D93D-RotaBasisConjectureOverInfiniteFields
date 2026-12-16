@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be an $n$-dimensional vector space over an arbitrary infinite field $K$.",
+      "id": "infinite-field-and-dimension",
+      "lean_fragment": "∀ (K : Type u) (V : Type v) [Field K] [Infinite K] [AddCommGroup V] [Module K V]\n    [FiniteDimensional K V] (n : ℕ),\n    Module.finrank K V = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given any $n$ bases of $V$, write the vectors of each basis as one row of an $n\\times n$ array.",
+      "id": "row-bases",
+      "lean_fragment": "∀ B : Fin n → Fin n → V,\n        (∀ i, LinearIndependent K (B i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can each row be permuted independently so that the $n$ entries in every column form a basis of $V$?",
+      "id": "permutations-and-column-bases",
+      "lean_fragment": "∃ σ : Fin n → Equiv.Perm (Fin n),\n            ∀ j, LinearIndependent K (fun i => B i (σ i j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb91f220127bec95675a384a5163d0b1cc39f469",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the original question over arbitrary infinite fields. It represents each row order as a permutation of the original positions and expresses the basis condition through linear independence of the full number of vectors.",
+      "credit": "Gian-Carlo Rota posed the conjecture in 1989. Rosa Huang and Rota recorded it as Conjecture 4 on page 226 of their 1994 paper.",
+      "motivation": "The conjecture asks whether bases arranged as rows can always be made into bases down the columns by reordering within each row. Huang and Rota relate this question to the parity of Latin squares in even dimensions.",
+      "statement": "Let $V$ be an $n$-dimensional vector space over an arbitrary infinite field $K$. Given any $n$ bases of $V$, write the vectors of each basis as one row of an $n\\times n$ array. Can each row be permuted independently so that the $n$ entries in every column form a basis of $V$?",
+      "title": "Rota’s basis conjecture over infinite fields"
+    },
+    "zh": {
+      "contribution": "Lean 陈述保留任意无限域。它用位置排列表示每行的次序，并利用向量个数等于空间维数时线性无关等价于成基来表述行与列。",
+      "credit": "Gian-Carlo Rota 于 1989 年提出猜想。Rosa Huang 和 Rota 在 1994 年论文第 226 页将它记为猜想 4。",
+      "motivation": "猜想考察能否只靠逐行重排，把以基为行的方阵变成以基为列的方阵。Huang 和 Rota 在偶数维把这个问题与拉丁方的奇偶计数联系起来。",
+      "statement": "设 $V$ 为任意无限域 $K$ 上的 $n$ 维向量空间。给定 $V$ 的任意 $n$ 组基，把每组基的向量写成一个 $n\\times n$ 方阵的一行。能否分别重排每一行，使每一列的 $n$ 个向量都构成 $V$ 的一组基？",
+      "title": "无限域上的 Rota 基猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-000540-D93D-RotaBasisConjectureOverInfiniteFields",
+  "review_scope": {
+    "boundary_cases": "维数零时的实例是零空间和空阵列，空的排列族满足结论。一维时每行只有一个非零向量，唯一的排列保留该向量。",
+    "correspondence": {
+      "conclusion": "存在一个为每行单独选定的排列族，使每个列号对应的 n 元向量族线性无关，从而构成 V 的基。",
+      "correspondence": "给每组输入基选任意初始枚举。原页所选的行内次序对应从新列号到旧位置的双射，Lean 用该双射读到每个列号下的向量。反向按 Lean 排列读出各行即得到原页所述次序。",
+      "definitions": "用 Fin n 分别索引行、行内位置和输出列。有限维数与向量族长度都为 n，所以线性无关与构成基等价。",
+      "hypotheses": "给定无限域 K、有限维 K 向量空间 V、其维数 n 及任意 n 组输入基。两行可以共享向量值，每次出现有自己的行与位置。",
+      "reviewer": "site-review-4NTImgRYQ8HO2BGzIKpjd25YgssCWe8Fuxo5ODQhVFg",
+      "scope": "任意无限域包括正特征无限域，且涵盖奇维和偶维。有限域情形可由无限扩域上的同一命题导出。原页在下一段另记同期提出的拟阵推广。",
+      "source_statement": "Huang 和 Rota 1994 年论文第 1 节猜想 4，印刷第 226 页，PDF 第 2 页。该段从任意无限域出发，为每组基分别选择一个次序，再要求同序号向量组成的各组都是基。"
+    },
+    "dependencies": "Mathlib 的域、无限性、模和有限维接口描述底层对象。Fin、LinearIndependent、Module.finrank 与 Equiv.Perm 提供索引、基的判据及行内双射。",
+    "domains": "K 和 V 分别取 Lean 的 Type u 与 Type v。u、v 是声明的独立宇宙参数，域、空间、实例、自然数维数和该维数上的阵列在 Prop 内量化。",
+    "nonvacuity": "在有理数域或任意 F_p(t) 上重复坐标单位基可得到每个维数的合法阵列。正维数时按行循环移位可使每列恰好含各单位向量一次。",
+    "preparer": "site-publication-bb91f220127bec95675a384a5163d0b1cc39f469",
+    "reviewer": "site-review-4NTImgRYQ8HO2BGzIKpjd25YgssCWe8Fuxo5ODQhVFg",
+    "source_sha256": "cd943f3a79ae8a807ac9737e2c159a0780b9cc8923627832f542e0475f8e75e8",
+    "target_digest": "4cbc4dd0b198475c99e76267b578255901659aecff48ff34209f3cd96953d641"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rosa Huang",
+      "Gian-Carlo Rota"
+    ],
+    "locator": "Section 1, Conjecture 4 (Rota, 1989), printed page 226, PDF page 2. The opening sentence specifies an arbitrary infinite field.",
+    "path": "README.md",
+    "prior_credit": "Gian-Carlo Rota posed the conjecture in 1989, as recorded by Rosa Huang and Rota in 1994. Huang and Rota proved a conditional implication from their bracket-algebra formulation in even dimensions. Drisko, Glynn and Onn contributed to the cases in characteristic zero whose dimension differs by one from a prime. Bucić, Kwan, Pokrovskiy and Sudakov proved an asymptotic packing bound of about half the desired bases. Montgomery and Sauermann subsequently obtained asymptotically tight packing and covering bounds.",
+    "revision": "bb91f220127bec95675a384a5163d0b1cc39f469",
+    "sha256": "cd943f3a79ae8a807ac9737e2c159a0780b9cc8923627832f542e0475f8e75e8"
+  },
+  "source_digest": "cd943f3a79ae8a807ac9737e2c159a0780b9cc8923627832f542e0475f8e75e8",
+  "sources": {
+    "README.md": {
+      "sha256": "cd943f3a79ae8a807ac9737e2c159a0780b9cc8923627832f542e0475f8e75e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type u) (V : Type v) [Field K] [Infinite K] [AddCommGroup V] [Module K V]\n    [FiniteDimensional K V] (n : ℕ),\n    Module.finrank K V = n →\n      ∀ B : Fin n → Fin n → V,\n        (∀ i, LinearIndependent K (B i)) →\n          ∃ σ : Fin n → Equiv.Perm (Fin n),\n            ∀ j, LinearIndependent K (fun i => B i (σ i j))\n",
+    "state": "preparing",
+    "target_digest": "4cbc4dd0b198475c99e76267b578255901659aecff48ff34209f3cd96953d641"
+  },
+  "target_id": "proposition"
+}

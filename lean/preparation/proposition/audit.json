@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 为零时仍有有限维前提，finrank 为零此时确实表示零空间。空阵列上的行假设和列条件都成立，所以显式包含零秩不增加实质要求。",
+      "clause": "infinite-field-and-dimension",
+      "conclusion": "原页每个输入基都列出 n 个向量，因此输入存在时空间维数就是 n。固定目标把这条隐含的维数等式明写，再对该维数下的整张阵列要求列基。",
+      "definitions": "K : Type u 和 V : Type v 使用独立的层级参数。Lean 的 Prop 容许对任意这两个层级上的类型作 Π 量化，域、空间和实例都是命题内的参数。",
+      "dependencies": "AddCommGroup V 与 Module K V 提供加法和标量乘法，Field K 提供域运算，FiniteDimensional K V 使 Module.finrank K V 表示有限的基大小。",
+      "hypotheses": "Field K 和 Infinite K 允许任何特征。例如正特征的有理函数域 F_p(t) 含有两两不同的 t 的非负整次幂，因此满足无限性假设。",
+      "nonvacuity": "每个素数 p 和每个自然数 n 都可取 F_p(t) 上的 n 维坐标空间。对每个行号取其坐标单位基，给出同特征任意秩的有效输入。",
+      "quantifiers": "目标先对任意底域、向量空间及相关实例作全称量化，再对自然数 n 量化。维数等于 n 的前提先于任意输入阵列，因而输入的行数与实际维数绑定。",
+      "scope_and_credit": "Rota 1989 年提出的猜想 4 在 Huang 和 Rota 1994 年论文第 226 页写任意无限域。该文第 2 节把特征零用于括号代数的介绍，猜想 4 的域假设由第 226 页首句给出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在一维空间里，Fin 1 只给每行一个位置。该行线性无关恰好要求唯一向量非零，于是它张成这个一维空间。",
+      "clause": "row-bases",
+      "conclusion": "把任意 n 组输入基逐组枚举就得到满足前提的 B。反过来每个满足前提的 B 都给出 n 组基，可以把原页给出的行内线性次序转换成位置排列。",
+      "definitions": "B 的第一个 Fin n 是行号，第二个 Fin n 是行内位置。每行恰有 n 个向量，故在维数 n 的空间中线性无关就意味着张成整个空间。",
+      "dependencies": "Mathlib 的 LinearIndependent 按带索引的向量族表述线性无关。结合 Fin n 的基数 n 及有限维空间里独立向量数达到维数即张成的定理，行假设等价于输入为行基。",
+      "hypotheses": "逐行的线性无关约束容许不同行使用同一个向量。若同一行两位置的向量相等，则在这两个位置取系数一与负一就给出非平凡线性关系。",
+      "nonvacuity": "在二维空间取两行都等于同一个有序基 e₁、e₂，两行分别都线性无关。这一实例验证行基假设允许同一向量及整组基跨行复用。",
+      "quantifiers": "全称量化任意阵列 B 后，前提要求每个行号 i 的 B i 线性无关。各行可各自选定任意基和初始枚举，排列的选择发生在整块输入给定之后。",
+      "scope_and_credit": "原页用 B₁ 到 Bₙ 及每组的 n 个条目写出行基。用两个 Fin n 把出现位置编码后，跨行相同的矢量仍分别带有其原行的标签。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在维数零时没有行号或列号，取空的排列族即可。在维数一时唯一的行用恒等排列，唯一一列直接继承输入行的线性无关性。",
+      "clause": "permutations-and-column-bases",
+      "conclusion": "每列由 n 个向量组成，已知空间维数为 n 时，列的线性无关等价于构成基。若原页的各行次序使每列成基，照这些次序读取旧位置就得到所需 σ。",
+      "definitions": "σ i 把第 i 行的新列号映到同一行的旧位置。因此 B i (σ i j) 恰好是第 j 列来自第 i 行的向量，列族的索引为原行号。",
+      "dependencies": "Equiv.Perm (Fin n) 给出有逆的位置双射。这里将排列用作从新位置到旧位置的读法，改用从旧位置到新位置的约定时取逆即可对应同一次重排。",
+      "hypotheses": "每个 σ i 是 Fin n 上的双射，故每个行内原位置恰有一个新列号。这个约束使同一原条目无法同时用于两个列基。",
+      "nonvacuity": "两行都是 e₁、e₂ 的二维例子中，恒等排列会让第一列重复 e₁。保持第一行次序并交换第二行两项后，两列分别按正序和反序组成同一个基。",
+      "quantifiers": "存在量词一次选出整个排列族 σ，然后对每个列号 j 宣告该列线性无关。所有列共用这一族排列，所以各列的选择必须相容。",
+      "scope_and_credit": "原页的 C₁ 至 Cₙ 正是重排后每列的基。紧随猜想 4 的段落另记同期的拟阵猜想，其中独立性由拟阵公理给出，彩虹基仍依行标签区分条目。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ffe7d18ff86c16fa4967970bcb9e917520e2d97eccd0706608a8be745abd131d",
+  "repository": "lean4human/L4H-20261216-000540-D93D-RotaBasisConjectureOverInfiniteFields",
+  "reviewer_operation": "site-review-4NTImgRYQ8HO2BGzIKpjd25YgssCWe8Fuxo5ODQhVFg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "猜想 4 的完整段落给出任意无限域，逐个列出 n 组由 n 个向量组成的基，为每组选择线性次序，并把同一序号在各组的向量组合为 C₁ 至 Cₙ，要求每组仍为基。原页的行基给出维数 n，因而两种语言显式写出的维数与 Lean 的 finrank 等式对应。行内枚举与位置排列可以互相转换，输入和输出各含 n 个向量时独立性与成基等价。零维为空阵列的自动成立情形。下一段提到的拟阵猜想另有自己的独立性条件。",
+  "source_digest": "cd943f3a79ae8a807ac9737e2c159a0780b9cc8923627832f542e0475f8e75e8",
+  "target_id": "proposition"
+}
