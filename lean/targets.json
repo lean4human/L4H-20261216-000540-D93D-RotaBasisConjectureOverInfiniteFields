@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-000540-D93D-RotaBasisConjectureOverInfiniteFields",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4cbc4dd0b198475c99e76267b578255901659aecff48ff34209f3cd96953d641",
+      "source": {
+        "revision": "72f4c7f368e926facefac21e213665b321c9794a",
+        "path": "README.md",
+        "sha256": "d78cc65835a07ebef18ba69b4769c4e4aada698048883853545f4677e0c1ea1f",
+        "authors": [
+          "Rosa Huang",
+          "Gian-Carlo Rota"
+        ],
+        "locator": "Section 1, Conjecture 4 (Rota, 1989), printed page 226, PDF page 2. The opening sentence specifies an arbitrary infinite field.",
+        "prior_credit": "Gian-Carlo Rota posed the conjecture in 1989, as recorded by Rosa Huang and Rota in 1994. Huang and Rota proved a conditional implication from their bracket-algebra formulation in even dimensions. Drisko, Glynn and Onn contributed to the cases in characteristic zero whose dimension differs by one from a prime. Bucić, Kwan, Pokrovskiy and Sudakov proved an asymptotic packing bound of about half the desired bases. Montgomery and Sauermann subsequently obtained asymptotically tight packing and covering bounds."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $V$ be an $n$-dimensional vector space over an arbitrary infinite field $K$. Given any $n$ bases of $V$, write the vectors of each basis as one row of an $n\\times n$ array. Can each row be permuted independently so that the $n$ entries in every column form a basis of $V$?",
+          "title": "Rota’s basis conjecture over infinite fields",
+          "value": "This conjecture asks whether a square array of row bases can always be rearranged into column bases using row permutations. Huang and Rota relate this exchange question to parity counts for Latin squares."
+        },
+        "zh": {
+          "statement": "设 $V$ 为任意无限域 $K$ 上的 $n$ 维向量空间。给定 $V$ 的任意 $n$ 组基，把每组基的向量写成一个 $n\\times n$ 方阵的一行。能否分别重排每一行，使每一列的 $n$ 个向量都构成 $V$ 的一组基？",
+          "title": "无限域上的 Rota 基猜想",
+          "value": "这个猜想追问能否仅靠逐行重排，把任意以基为行的方阵变成以基为列的方阵。Huang 和 Rota 给出了这项交换性质与拉丁方奇偶计数的联系。"
+        }
+      }
+    }
+  }
 }
