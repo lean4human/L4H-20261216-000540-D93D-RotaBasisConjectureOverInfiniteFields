@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "4cbc4dd0b198475c99e76267b578255901659aecff48ff34209f3cd96953d641",
       "source": {
-        "revision": "72f4c7f368e926facefac21e213665b321c9794a",
+        "revision": "bb91f220127bec95675a384a5163d0b1cc39f469",
         "path": "README.md",
-        "sha256": "d78cc65835a07ebef18ba69b4769c4e4aada698048883853545f4677e0c1ea1f",
+        "sha256": "cd943f3a79ae8a807ac9737e2c159a0780b9cc8923627832f542e0475f8e75e8",
         "authors": [
           "Rosa Huang",
           "Gian-Carlo Rota"
